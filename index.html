@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Resource Hub - Easy navigation to essential learning tools">
+    <title>Student Hub - BudakPBU</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Fixed Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="#" class="brand-link" data-page="main">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>StudentHub</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-page="main">
+                        <i class="fas fa-home"></i> Main
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="about">
+                        <i class="fas fa-info-circle"></i> About
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="analyse">
+                        <i class="fas fa-chart-bar"></i> Analyse
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Main Page -->
+        <section id="main-page" class="page active">
+            <div class="container">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search links..." class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div id="links-container">
+                    <!-- Links will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about-page" class="page">
+            <div class="container">
+                <div class="about-content">
+                    <h1>About Student Hub</h1>
+                    <p class="about-description">
+                        Student Hub is a curated collection of essential resources designed to help students 
+                        navigate their academic journey more efficiently. We've gathered the best tools and 
+                        platforms to support your learning, productivity, and career development.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="feature-card">
+                            <i class="fas fa-book-open"></i>
+                            <h3>Learning Resources</h3>
+                            <p>Access programming tutorials, language learning platforms, and educational tools all in one place.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-tools"></i>
+                            <h3>Productivity Tools</h3>
+                            <p>Find focus apps, PDF tools, and utilities to enhance your study efficiency.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-certificate"></i>
+                            <h3>Career Development</h3>
+                            <p>Discover free certification programs and professional development resources.</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-preview">
+                        <h2>Our Growing Collection</h2>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-number" id="total-links">0</span>
+                                <span class="stat-label">Curated Links</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="total-categories">0</span>
+                                <span class="stat-label">Categories</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="total-visitors">0</span>
+                                <span class="stat-label">Total Visitors</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analyse Page -->
+        <section id="analyse-page" class="page">
+            <div class="container">
+                <h1>Visitor Analytics Dashboard</h1>
+                
+                <!-- Time-based Stats -->
+                <div class="analytics-section">
+                    <h2><i class="fas fa-clock"></i> Visit Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-day"></i>
+                            <h3>Today</h3>
+                            <p id="visits-today">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-week"></i>
+                            <h3>This Week</h3>
+                            <p id="visits-week">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h3>This Month</h3>
+                            <p id="visits-month">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar"></i>
+                            <h3>This Year</h3>
+                            <p id="visits-year">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>All Time</h3>
+                            <p id="visits-annual">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device Stats -->
+                <div class="analytics-section">
+                    <h2><i class="fas fa-mobile-alt"></i> Device Distribution</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>Phone</h3>
+                            <p id="device-phone">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-tablet-alt"></i>
+                            <h3>Tablet</h3>
+                            <p id="device-tablet">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-desktop"></i>
+                            <h3>Desktop</h3>
+                            <p id="device-desktop">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OS Stats -->
+                <div class="analytics-section">
+                    <h2><i class="fas fa-laptop"></i> Operating Systems</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fab fa-android"></i>
+                            <h3>Android</h3>
+                            <p id="os-android">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fab fa-apple"></i>
+                            <h3>iOS</h3>
+                            <p id="os-ios">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fab fa-windows"></i>
+                            <h3>Windows</h3>
+                            <p id="os-windows">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fab fa-apple"></i>
+                            <h3>macOS</h3>
+                            <p id="os-macos">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fab fa-linux"></i>
+                            <h3>Linux</h3>
+                            <p id="os-linux">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <p>&copy; <span id="current-year"></span> Made by BudakPBU. All rights reserved.</p>
+            </div>
+            <div class="footer-right">
+                <button class="share-button" id="shareButton">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Sharing is Caring</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Link copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
